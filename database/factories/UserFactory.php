@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use App\Models\Role;
 
 /**
  * @extends Factory<User>
@@ -24,12 +25,15 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
-        return [
+         return [
             'name' => fake()->name(),
+            'lastname' => fake()->lastName(),
+            'dni' => fake()->unique()->regexify('[0-9]{8}[A-Z]'),
+            'phone' => fake()->unique()->regexify('[0-9]{9}'),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'password' => Hash::make('12345678'),
+            'role_id' => Role::where('name', 'visitant')->value('id'),
         ];
     }
 

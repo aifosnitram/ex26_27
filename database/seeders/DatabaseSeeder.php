@@ -15,11 +15,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        try {
+            // Executing seeders
+            $this->command->info('Executant Seeders ...');
+            $this->call([
+                RoleSeeder::class,
+                UserSeeder::class
+            ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+            // Executing factories
+            $this->command->info('Executant Factories ...');
+            User::factory(100)->create();
+        } catch (\Exception $e) {
+            $this->command->error('Error en els Seeders: ' . $e->getMessage());
+        }
     }
 }
