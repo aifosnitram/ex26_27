@@ -37,12 +37,12 @@ class UserSeeder extends Seeder
         foreach ($usuaris['usuaris']['usuari'] as $usuari) {
             try {
                 User::create([
-                    'name'      => $usuari['nom'],
-                    'lastname'  => $usuari['llinatges'],
+                    'first_name'      => $usuari['name'],
+                    'last_name'  => $usuari['lastname'],
                     'dni'       => $usuari['dni'],
                     'email'     => $usuari['email'],
                     'email_verified_at' => now(),
-                    'phone'     => $usuari['telefon'],
+                    'phone'     => $usuari['phone'],
                     'password'  => Hash::make('12345678'),
                     'role_id'   => $gestorRole,
                 ]);
