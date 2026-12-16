@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Incident;
+use App\Http\Resources\IncidentResource;
 
 class IncidentController extends Controller
 {
