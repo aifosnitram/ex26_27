@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
+            'CHECK-ROLEADMIN' => \App\Http\Middleware\CheckRoleAdminMiddleware::class, 
         ]);
 
         //
