@@ -26,7 +26,9 @@ class CategoryController extends Controller
         $category = Category::create(
             [
                 'name' => $request->name,
+                'user' => $request->user()->email,
                 'description' => $request->description,
+                'priority' => $request->priority,
             ]
         );
         return (new CategoryResource($category))->additional(['meta' => 'Categoria creada correctament']);
