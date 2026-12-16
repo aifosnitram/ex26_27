@@ -37,7 +37,7 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        $category->load(['incident', 'user']);
+        $category->load('incident')->load('user');
         return (new CategoryResource($category))->additional(['meta' => 'Categoria trobada correctament']);
     }
 

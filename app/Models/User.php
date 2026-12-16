@@ -87,7 +87,7 @@ class User extends Authenticatable
 
     public function incidents()
     {
-        return $this->belongsToMany(Incident::class)->withPivot('description', 'status', 'priority')->withTimestamps();
+        return $this->hasMany(Incident::class)->withPivot('description', 'status', 'priority')->withTimestamps();
     }
 
     /**

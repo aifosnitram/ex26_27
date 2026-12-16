@@ -31,35 +31,34 @@ class UserSeeder extends Seeder
 
         $jsonData = file_get_contents(env('APP_TEMP') . 'ex2627.json');
         $usuaris = json_decode($jsonData, true);
-        $incidents = Incident::all()->keyBy('name')->toArray();
 
-        $gestorRole = Role::where('name', 'visitant')->value('id');
-        foreach ($usuaris['usuaris']['usuari'] as $usuari) {
-            try {
-                User::create([
-                    'first_name'      => $usuari['first_name'],
-                    'last_name'  => $usuari['last_name'],
-                    'dni'       => $usuari['dni'],
-                    'email'     => $usuari['email'],
+        try {
+            foreach ($usuaris['usuaris']['usuari'] as $usuari) {
+                $gestorRole = Role::where('name', 'visitant')->value('id');
+                $newUser = User::create([
+                    'first_name'        => $usuari['first_name'],
+                    'last_name'         => $usuari['last_name'],
+                    'dni'               => $usuari['dni'],
+                    'email'             => $usuari['email'],
                     'email_verified_at' => now(),
-                    'phone'     => $usuari['phone'],
-                    'password'  => Hash::make('12345678'),
-                    'role_id'   => $gestorRole,
+                    'phone'             => $usuari['phone'],
+                    'password'          => Hash::make('12345678'),
+                    'role_id'           => $gestorRole,
                 ]);
-
                 foreach ($usuari['incidents'] as $incident) {
                     $incident = Incident::create([
-                        'title'=> $incident['title'],
-                        'description' => $incident['description'],
-                        'priority' => $incident['priority'],
-                        'category_id' => Category::where('name', $incident['category'])->value('id'),
+                        'title'         => $incident['title'],
+                        'description'   => $incident['description'],
+                        'priority'      => $incident['priority']
                     ]);
-                }
-        
-            } catch (\Exception $e) {
-                // Manejar la excepción, por ejemplo, registrar el error
-                \Log::error('Error al crear usuario: ' . $e->getMessage());
+                    $newUser->incidents()->attach($incident->id);
+                    $category = Category::firstOrCreate(['name' => $incident['category']]);
+                    $incident->category()->attach($category->id);
+                } 
             }
+        } catch (\Exception $e) {
+            // Manejar la excepción, por ejemplo, registrar el error
+            \Log::error('Error al crear usuario: ' . $e->getMessage());
         }
     }
 }

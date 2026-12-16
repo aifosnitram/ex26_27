@@ -21,6 +21,6 @@ class Category extends Model
 
     public function incidents()
     {
-        return $this->belongsToMany(Incident::class)->withPivot('description', 'status', 'priority')->withTimestamps();
+        return $this->hasMany(Incident::class)->withPivot('description', 'status', 'priority')->withTimestamps();
     }
 }

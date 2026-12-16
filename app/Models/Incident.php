@@ -16,13 +16,13 @@ class Incident extends Model
         'id',
     ]; 
 
-    public function users()
+    public function user()
     {
-        return $this->belongsToMany(User::class)->withPivot('description', 'status', 'priority')->withTimestamps();
+        return $this->hasOne(User::class)->withPivot('description', 'status', 'priority')->withTimestamps();
     }
 
-    public function categories()
+    public function category()
     {
-        return $this->belongsToMany(Category::class)->withPivot('description', 'status', 'priority')->withTimestamps();
+        return $this->hasOne(Category::class)->withPivot('description', 'status', 'priority')->withTimestamps();
     }
 }
