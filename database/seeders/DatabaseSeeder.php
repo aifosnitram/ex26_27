@@ -17,14 +17,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Activar la protecció d'assignació massiva $fillable[] i $guarded[]
-        Model::reguard(); 
-    try {
+        Model::reguard();
+        try {
             // Executing seeders
             $this->command->info('Executant Seeders ...');
-            $this->call([
-                RoleSeeder::class,
-                UserSeeder::class
-            ]);
+            $this->call(RoleSeeder::class);
+            $this->call(UserSeeder::class);
 
             // Executing factories
             $this->command->info('Executant Factories ...');

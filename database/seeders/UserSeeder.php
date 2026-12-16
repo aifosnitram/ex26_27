@@ -42,7 +42,7 @@ class UserSeeder extends Seeder
                     'email'             => $usuari['email'],
                     'email_verified_at' => now(),
                     'phone'             => $usuari['phone'],
-                    'password'          => Hash::make('12345678'),
+                    'password'          => Hash::make('password'),
                     'role_id'           => $gestorRole,
                 ]);
                 foreach ($usuari['incidents'] as $incident) {
