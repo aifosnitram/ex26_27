@@ -20,13 +20,13 @@ class UserSeeder extends Seeder
     {
         // Usuari d'inici
         $user = new User();
-        $user->name = "admin";
-        $user->lastname = "admin";
-        $user->email = "admin@abc.com";
+        $user->first_name = "admin";
+        $user->last_name = "admin";
+        $user->email = "admin@footballib.com";
         $user->password = Hash::make('12345678');
         $user->role_id = Role::where('name', 'admin')->value('id');  // 'value('id')' retorna l’id del primer 'Role' que coincideixi amb la condició, o null si no existeix cap.
         $user->dni = fake()->unique()->regexify('[0-9]{8}[A-Z]');    // equivalent a 'Role::where('name', 'admin')->first()->id;'
-        $user->phone = fake()->unique()->regexify('[0-9]{9}');
+        $user->phone = "971123456";
         $user->save();
 
         $jsonData = file_get_contents(env('APP_TEMP') . 'ex2627.json');
@@ -37,8 +37,8 @@ class UserSeeder extends Seeder
         foreach ($usuaris['usuaris']['usuari'] as $usuari) {
             try {
                 User::create([
-                    'first_name'      => $usuari['name'],
-                    'last_name'  => $usuari['lastname'],
+                    'first_name'      => $usuari['first_name'],
+                    'last_name'  => $usuari['last_name'],
                     'dni'       => $usuari['dni'],
                     'email'     => $usuari['email'],
                     'email_verified_at' => now(),

@@ -26,8 +26,8 @@ class UserFactory extends Factory
     public function definition(): array
     {
          return [
-            'name' => fake()->name(),
-            'lastname' => fake()->lastName(),
+            'first_name' => fake()->name(),
+            'last_name' => fake()->lastName(),
             'dni' => fake()->unique()->regexify('[0-9]{8}[A-Z]'),
             'phone' => fake()->unique()->regexify('[0-9]{9}'),
             'email' => fake()->unique()->safeEmail(),

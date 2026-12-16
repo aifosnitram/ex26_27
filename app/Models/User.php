@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -44,6 +45,30 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function first_name(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) { return ($value); },
+            set: function ($value) { return strtoupper($value); }  // Guarda el títol en minúscules
+        );
+    }
+
+    public function last_name(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) { return ($value); },
+            set: function ($value) { return strtoupper($value); }  // Guarda el títol en minúscules
+        );
+    }
+
+    public function email(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) { return ($value); },
+            set: function ($value) { return strtolower($value); }  // Guarda el títol en minúscules
+        );
+    }
 
     /**
      * The attributes that should be cast.

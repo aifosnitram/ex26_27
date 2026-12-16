@@ -4,52 +4,30 @@ namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
 use App\Models\Role;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\Registered;
-use Illuminate\Support\Facades\Validator;
+use App\Http\Requests\UserRequest;
 use Exception;
 
 
 class RegisteredUserController extends Controller
 {
-    public function store(Request $request)
+    public function store(UserRequest $request)
     {
         try {
-            $validated = $request->validate(
-                [
-                    'name'      => 'required|string|max:255',
-                    'lastname'  => 'required|string|max:255',
-                    'email'     => 'required|string|email|max:255|unique:users',
-                    'dni' => 'required|string|max:9|unique:users',
-                    'password'  => 'required|string|min:8',
-                ],
-                [
-                    'name.required'      => 'El nom és obligatori.',
-                    'lastname.required'  => 'El cognom és obligatori.',
-                    'email.required'     => 'L\'email és obligatori.',
-                    'email.email'        => 'L\'email no té un format correcte.',
-                    'email.unique'       => 'Aquest email ja està registrat.',
-                    'dni.required'       => 'El DNI és obligatori.',
-                    'dni.unique'         => 'Aquest DNI ja està registrat.',
-                    'password.required'  => 'La contrasenya és obligatòria.',
-                    'password.min'       => 'La contrasenya ha de tenir almenys 8 caràcters.',
-                ]
-            );
-
             // Creació de l'usuari
             $user = User::create([
-                'name'               => $validated['name'],
-                'lastname'           => $validated['lastname'],
-                'email'              => $validated['email'],
+                'first_name'         => $request['first_name'],
+                'last_name'          => $request['last_name'],
+                'email'              => $request['email'],
+                'dni'                => $request['dni'],
+                'phone'              => $request['phone'],
                 'email_verified_at'  => now(),
-                'dni'                => $validated['dni'],
-                'password'           => Hash::make($validated['password']),
+                'password'           => Hash::make($request['password']),
                 'role_id'            => Role::where('name', 'visitant')->value('id'),
             ]);
 
-            // related to sanctum
             event(new Registered($user));
 
             $token = $user->createToken('auth_token')->plainTextToken;  // Crea el token en 'personal_acces_tokens'

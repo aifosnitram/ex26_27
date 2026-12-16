@@ -23,8 +23,8 @@ class UserRequest extends FormRequest
     public function rules(): array
     {
         return [
-           'name' => 'required|min:5|max:255',
-           'lastname' => 'required|min:5|max:255',
+           'first_name' => 'required|min:5|max:255',
+           'last_name' => 'required|min:5|max:255',
            'dni' => 'required|unique:users|min:5|max:255',
            'email' => 'required|unique:users|min:5|max:255', 
            'phone' => 'required|min:5|max:255',
@@ -35,8 +35,8 @@ class UserRequest extends FormRequest
     public function messages()
     {
         return [
-            'name.required' => "Has d'informar un nom",
-            'lastname.required' => "Has d'informar un llinatge",
+            'first_name.required' => "Has d'informar un nom",
+            'last_name.required' => "Has d'informar un llinatge",
             'dni.required' => "Has d'informar un DNI",
             'email.required' => "Has d'informar un email",
             'phone.required' => "Has d'informar un telèfon",
