@@ -33,8 +33,9 @@ class UserSeeder extends Seeder
         $usuaris = json_decode($jsonData, true);
 
         try {
+            $gestorRoleId = Role::where('name', 'visitant')->value('id');
+
             foreach ($usuaris['usuaris']['usuari'] as $usuari) {
-                $gestorRole = Role::where('name', 'visitant')->value('id');
                 $newUser = User::create([
                     'first_name'        => $usuari['first_name'],
                     'last_name'         => $usuari['last_name'],
@@ -43,17 +44,20 @@ class UserSeeder extends Seeder
                     'email_verified_at' => now(),
                     'phone'             => $usuari['phone'],
                     'password'          => Hash::make('password'),
-                    'role_id'           => $gestorRole,
+                    'role_id'           => $gestorRoleId,
                 ]);
                 foreach ($usuari['incidents'] as $incident) {
+                    $category = Category::firstOrCreate(['name' => $incident['category']]);  // CORRECCIÓ: he pujat aquesta instrucció
                     $incident = Incident::create([
+                        'category_id'   => $category->id,
+                        'user_id'       => $newUser->id,
                         'title'         => $incident['title'],
                         'description'   => $incident['description'],
                         'priority'      => $incident['priority']
                     ]);
-                    $newUser->incidents()->attach($incident->id);
-                    $category = Category::firstOrCreate(['name' => $incident['category']]);
-                    $incident->category()->attach($category->id);
+                    //$newUser->incidents()->attach($incident->id);  // CORRECCIÓ: no pots fer 'attach' perquè la relació M:N està creada de manera incoherent
+                    
+                    //$incident->category()->attach($category->id);
                 } 
             }
         } catch (\Exception $e) {

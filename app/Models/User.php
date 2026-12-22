@@ -25,8 +25,8 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'lastname',
+        'first_name',  // CORRECCIO: modificat 'first_name' per a poder crear usuaris amb nom i llinatge
+        'last_name',
         'email',
         'password',
         'dni',
@@ -46,7 +46,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function first_name(): Attribute
+    public function firstName(): Attribute
     {
         return Attribute::make(
             get: function ($value) { return ($value); },
@@ -54,7 +54,7 @@ class User extends Authenticatable
         );
     }
 
-    public function last_name(): Attribute
+    public function lastName(): Attribute
     {
         return Attribute::make(
             get: function ($value) { return ($value); },
@@ -101,5 +101,11 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Mètodes per comprovar rols
+    public function isAdmin(): bool
+    {
+        return $this->role_id == Role::where('name', 'admin')->value('id');
     }
 }

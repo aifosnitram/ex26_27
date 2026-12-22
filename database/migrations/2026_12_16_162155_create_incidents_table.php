@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('incidents', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('title')->default('.');
             $table->string('description');
-            $table->string('status');
-            $table->string('priority');
+            $table->enum('status', ['pending','working','closed'])->default('pending');
+            $table->enum('priority', ['low', 'medium','high'])->default('low');
             $table->foreignId('category_id')->constrained('categories')->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('user_id')->constrained('users')->onUpdate('restrict')->onDelete('restrict');
             $table->timestamps();
-            $table->unique(['category_id', 'user_id']);
+            // $table->unique(['category_id', 'user_id']);
         });
     }
 
